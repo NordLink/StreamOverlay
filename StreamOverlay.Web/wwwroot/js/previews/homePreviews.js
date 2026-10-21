@@ -1,4 +1,5 @@
 ﻿import { navigate } from '../orchestrates/homePage.js';
+import { ConnectionService } from '../services/ConnectionService.js';
 
 export async function renderHomePagePreview(app) {
 
@@ -72,6 +73,14 @@ export async function renderHomePagePreview(app) {
                 margin-top: 5px;
                 font-size: 12px;
                 color: #f87171;
+            }
+
+            .home-platform-status.connected {
+                color: #4ade80;
+            }
+
+            .home-platform-status.authenticated {
+                color: #facc15;
             }
 
             .home-auth-button {
@@ -313,8 +322,11 @@ export async function renderHomePagePreview(app) {
                                 Twitch
                             </div>
 
-                            <div class="home-platform-status">
-                                ● Требуется авторизация
+                            <div
+                                id="twitch-status"
+                                class="home-platform-status"
+                            >
+                                ● Проверка...
                             </div>
 
                         </div>
@@ -677,4 +689,46 @@ export async function renderHomePagePreview(app) {
             });
 
         });
+
+    const connectionService = new ConnectionService();
+
+    console.log(
+        "[HOME] ConnectionService создан"
+    );
+
+    connectionService.onTwitchStatusCallback = (status) => {
+        updateTwitchStatus(status);
+    };
+
+    await connectionService.start();
+
+    function updateTwitchStatus(status) {
+
+        const element =
+            document.getElementById("twitch-status");
+
+        if (!element) {
+            return;
+        }
+
+        element.classList.remove(
+            "connected",
+            "authenticated"
+        );
+
+        if (!status.isAuthenticated) {
+            element.textContent =
+                "● Требуется авторизация";
+            return;
+        }
+
+ 
+
+        element.textContent =
+            "● Подключено";
+
+        element.classList.add(
+            "connected"
+        );
+    }
 }

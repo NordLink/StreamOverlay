@@ -25,15 +25,18 @@ public class TwitchAuthService : IDisposable
     private string? _refreshToken;
 
     public event Func<string?, Task>? UserTokenRefreshed;
+    private readonly TwitchStatusService _statusService;
 
     public TwitchAuthService(
         IHttpClientFactory httpClientFactory,
         IOptions<TwitchOptions> options,
-        ILogger<TwitchAuthService> logger)
+        ILogger<TwitchAuthService> logger,
+        TwitchStatusService statusService)
     {
         _httpClientFactory = httpClientFactory;
         _options = options.Value;
         _logger = logger;
+        _statusService = statusService;
 
         try
         {
@@ -396,6 +399,9 @@ public class TwitchAuthService : IDisposable
         if (token == null)
         {
             Console.WriteLine("USER TOKEN NULL");
+
+            await _statusService.SetAuthenticationAsync(false, ct);
+
             return;
         }
 
@@ -412,9 +418,18 @@ public class TwitchAuthService : IDisposable
 
         using var resp = await http.SendAsync(req, ct);
 
-        var json = await resp.Content.ReadAsStringAsync(ct);
+        if (!resp.IsSuccessStatusCode)
+        {
+            Console.WriteLine("TWITCH TOKEN INVALID");
 
-        //Console.WriteLine(json); // вывод информации о токене для отладки
+            await _statusService.SetAuthenticationAsync(false, ct);
+
+            return;
+        }
+
+        Console.WriteLine("TWITCH TOKEN VALID");
+
+        await _statusService.SetAuthenticationAsync(true, ct);
     }
 
 

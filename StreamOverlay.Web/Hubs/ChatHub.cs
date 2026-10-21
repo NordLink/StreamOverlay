@@ -8,6 +8,13 @@ public class ChatHub : Hub
     private readonly IDuelResultService _duelResultService;
     private readonly ChattersAggregatorService _chattersAggregator;
 
+    public TwitchStatusDto? LastTwitchStatus { get; private set; }
+
+    public void SetTwitchStatus(TwitchStatusDto status)
+    {
+        LastTwitchStatus = status;
+    }
+
     public ChatHub(
         OverlayStateService stateService,
         IDuelResultService duelResultService,
@@ -47,6 +54,19 @@ public class ChatHub : Hub
                     platform = viewers.Platform,
                     count = viewers.Count,
                     isLive = viewers.IsLive
+                });
+        }
+
+        if (_stateService.LastTwitchStatus != null)
+        {
+            var status = _stateService.LastTwitchStatus;
+
+            await Clients.Caller.SendAsync(
+                "twitchStatus",
+                new
+                {
+                    isAuthenticated = status.IsAuthenticated,
+                    isChatConnected = status.IsChatConnected
                 });
         }
     }

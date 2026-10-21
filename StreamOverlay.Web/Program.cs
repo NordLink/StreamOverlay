@@ -45,6 +45,7 @@ builder.Services.Configure<VkLiveOptions>(options =>
 
 builder.Services.AddSingleton<IOverlayBroadcastService, SignalROverlayBroadcastService>();
 builder.Services.AddSingleton<OverlayStateService>();
+builder.Services.AddSingleton<TwitchStatusService>();
 builder.Services.AddSingleton<TwitchAuthService>();
 builder.Services.AddSingleton<TwitchBadgeService>();
 builder.Services.AddSingleton<ChattersAggregatorService>();

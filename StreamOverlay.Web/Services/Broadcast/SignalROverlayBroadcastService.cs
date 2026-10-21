@@ -21,6 +21,10 @@ public interface IOverlayBroadcastService
     Task SendChatterLeftAsync(
         OverlayChatterLeftDto dto,
         CancellationToken ct);
+
+    Task SendTwitchStatusAsync(
+    TwitchStatusDto dto,
+    CancellationToken ct);
 }
 
 
@@ -52,6 +56,22 @@ public class SignalROverlayBroadcastService : IOverlayBroadcastService
                 platform = dto.Platform,
                 login = dto.Login,
                 displayName = dto.DisplayName
+            },
+            ct);
+    }
+
+    public Task SendTwitchStatusAsync(
+    TwitchStatusDto dto,
+    CancellationToken ct)
+    {
+        _stateService.SetTwitchStatus(dto);
+
+        return _hub.Clients.All.SendAsync(
+            "twitchStatus",
+            new
+            {
+                isAuthenticated = dto.IsAuthenticated,
+                isChatConnected = dto.IsChatConnected
             },
             ct);
     }

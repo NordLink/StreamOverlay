@@ -20,6 +20,9 @@
         this.onLeaderboardUpdateCallback = null;
         this.onPlayerStatsCallback = null;
 
+        this.onStatusChangeCallback = null;
+        this.onTwitchStatusCallback = null;
+
         this._setupListeners();
     }
 
@@ -74,6 +77,14 @@
                     playerKey,
                     stats
                 );
+            }
+        });
+
+        this.connection.on("twitchStatus", (payload) => {
+            console.log("[ConnectionService] twitchStatus:", payload);
+
+            if (this.onTwitchStatusCallback) {
+                this.onTwitchStatusCallback(payload);
             }
         });
 
