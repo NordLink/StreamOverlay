@@ -383,6 +383,13 @@ export class GameWorld {
             '/assets/img/smoke.webp', 'Дым',
             '68.7%', '50%', '12%', 'auto', 999, 0.4
         );
+        this._addDecoration(
+            '/assets/img/christmas_tree.webp', 'Елка',
+            '15.7%', '11%', '12%', 'auto', 0, 1
+        );
+
+
+        
 
         this._updateSpeedScale();
         this._updatePhysicsScale(); // <--- НОВОЕ: Инициализация масштаба физики

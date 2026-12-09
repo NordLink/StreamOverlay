@@ -309,28 +309,22 @@ export async function renderHomePagePreview(app) {
                 <!-- Twitch -->
 
                 <div class="home-connection">
-
                     <div class="home-platform">
-
                         <div class="home-platform-icon twitch">
                             T
                         </div>
-
                         <div>
-
                             <div class="home-platform-name">
                                 Twitch
                             </div>
-
                             <div
                                 id="twitch-status"
                                 class="home-platform-status"
                             >
                                 ● Проверка...
                             </div>
-
+                            <div>Канал: OneGoldShow</div>
                         </div>
-
                     </div>
 
                     <a
@@ -339,7 +333,7 @@ export async function renderHomePagePreview(app) {
                     >
                         Авторизовать
                     </a>
-
+                  
                 </div>
 
 

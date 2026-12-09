@@ -3,8 +3,21 @@ import { Chat } from '../components/chat.js';
 import { ChannelHeader } from '../components/channelHeader.js';
 import { ViewerStats } from '../components/viewerStats.js';
 import { GameWorld } from '../components/gameworld/gameWorld.js';
+import { SnowOverlay } from '../components/effects/snowOverlay.js';
 
 (() => {
+
+
+    // Снег поверх всего оверлея
+    const snow = new SnowOverlay(document.body, {
+        count: 120,
+        minSpeed: 22,
+        maxSpeed: 45,
+        minSize: 1,
+        maxSize: 3,
+        wind: 8,
+        opacity: 0.75
+    });
 
     // const header = new ChannelHeader("channel-name", { staticName: "OneGoldShow" });
     const stats = new ViewerStats("viewers-info");
