@@ -80,6 +80,19 @@ public class TwitchChatService : BackgroundService
         {
             _logger.LogError(ex, "Ошибка при обработке сообщения Twitch.");
         }
+
+        var message = e.ChatMessage.Message.Trim();
+
+        if (message.Equals(
+            "!help",
+            StringComparison.OrdinalIgnoreCase))
+        {
+            await SendMessageAsync("⚔️ ДУЭЛЬ: !дуэль <ник> | " + "!дуэль twitch:nord | !дуэль nord@twitch");
+
+            await SendMessageAsync("📊 СТАТИСТИКА: !статистика | " + "!статистика <ник> | !статистика twitch:<ник> ");
+
+            await SendMessageAsync("❓ !help — список команд");
+        }
     }
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -177,11 +190,16 @@ public class TwitchChatService : BackgroundService
                 _logger.LogInformation("Присоединился к каналу {0}", e.Channel);
                 return Task.CompletedTask;
             };
-            _client.OnFailureToReceiveJoinConfirmation += (_, e) =>
-            {
-                _logger.LogWarning("Не удалось получить подтверждение присоединения: {0}", e.Exception);
-                return Task.CompletedTask;
-            };
+            _client.OnFailureToReceiveJoinConfirmation +=
+    (_, e) =>
+    {
+        _logger.LogWarning(
+            "Не удалось войти в канал Twitch. " +
+            "Данные ошибки: {@Error}",
+            e);
+
+        return Task.CompletedTask;
+    };
 
             _client.OnDisconnected += (sender, e) =>
             {
@@ -301,6 +319,35 @@ public class TwitchChatService : BackgroundService
             int index = Math.Abs(hash) % TwitchDefaultColors.Length;
             return TwitchDefaultColors[index];
         }
+    }
+
+    public async Task SendMessageAsync(string message)
+    {
+        if (_client == null || !_client.IsConnected || !_connected)
+        {
+            _logger.LogWarning(
+                "Не удалось отправить сообщение: Twitch чат не подключён.");
+            return;
+        }
+
+        var joined = _client.JoinedChannels.Any(
+            c => string.Equals(
+                c.Channel,
+                _options.WatchChannel,
+                StringComparison.OrdinalIgnoreCase));
+
+        if (!joined)
+        {
+            _logger.LogWarning(
+                "Не удалось отправить сообщение: бот не присоединился " +
+                "к каналу {Channel}.",
+                _options.WatchChannel);
+            return;
+        }
+
+        await _client.SendMessageAsync(
+            _options.WatchChannel,
+            message);
     }
 
 
