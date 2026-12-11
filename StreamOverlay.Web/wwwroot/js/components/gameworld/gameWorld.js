@@ -380,7 +380,7 @@ export class GameWorld {
             '1.5%', '28%', 'auto', '30%', 0
         );
         this._addDecoration(
-            '/assets/img/smoke.webp', 'Дым',
+            '/assets/img/smoke2.webp', 'Дым',
             '68.7%', '50%', '12%', 'auto', 999, 0.4
         );
         this._addDecoration(
@@ -1207,6 +1207,7 @@ export class GameWorld {
             nickname: char.physics.nickname,
             color: char.renderer.options.color,
             turtleColor: char.renderer.selectedTurtleColor || null,
+            accessory: char.renderer.selectedAccessory, 
             side: side,
             targetXPercent: targetXPercent,
             fullWidthPx: char.physics.fullWidth,

@@ -14,6 +14,10 @@ export default class TurtleRenderer extends BaseCharacterRenderer {
         ];
         // если передан конкретный цвет панциря – используем его, иначе случайный
         this.selectedTurtleColor = options.turtleColor || this._getRandomTurtleColor();
+
+        // Случайный праздничный аксессуар
+        this.selectedAccessory = options.accessory ||
+            (Math.random() < 0.5 ? 'nose-horns' : 'christmas-hat');
     }
 
     // метод для получения случайного цвета из списка (используется, если цвет не передан)
@@ -45,5 +49,13 @@ export default class TurtleRenderer extends BaseCharacterRenderer {
         // используем фиксированный цвет панциря
         this.container.style.setProperty('--mask-color', this.options.color);
         this.container.style.setProperty('--turtle-color', this.selectedTurtleColor);
+
+
+        // Применяем выбранный аксессуар
+        this.container.classList.add(
+            this.selectedAccessory === 'nose-horns'
+                ? 'accessory-nose-horns'
+                : 'accessory-christmas-hat'
+        );
     }
 }

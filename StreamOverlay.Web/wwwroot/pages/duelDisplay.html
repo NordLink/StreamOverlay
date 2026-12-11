@@ -69,7 +69,7 @@
         /* ─────────────────────────────────────────────────────────────────── */
 
         .nickname {
-            bottom: 90%;
+            bottom: 105%;
             margin-bottom: 0.8cqw;
             font-size: 6cqw;
             font-weight: 800;
@@ -87,7 +87,7 @@
         /* ─────────────────────────────────────────────────────────────────── */
 
         .life-bar-container {
-            bottom: 80%;
+            bottom: 100%;
             margin-bottom: 0.3cqw;
             width: 22cqw;
             height: 2.2cqw;
@@ -307,7 +307,7 @@
             .loser::before {
                 content: "💔";
                 position: absolute;
-                bottom: 115%;
+                bottom: 125%;
                 left: 50%;
                 transform: translateX(-50%);
                 font-size: 6cqw;
@@ -489,6 +489,47 @@
                 opacity: 1;
             }
         }
+
+        /* НОВОГОДНИЕ АКСЕССУАРЫ */
+        /* ═══════════════════════════════════════════════════════════════════ */
+
+        .character-container .nose,
+        .character-container .horns,
+        .character-container .nose,
+        .character-container .horns,
+        .character-container .christmashat {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        /* Красный нос и рога */
+        .character-container.accessory-nose-horns .nose,
+        .character-container.accessory-nose-horns .horns {
+            opacity: 1;
+        }
+
+        /* Новогодняя шапка */
+        .character-container.accessory-christmas-hat .christmashat {
+            opacity: 1;
+        }
+
+        /* Скрываем праздничные аксессуары во время дуэли и после неё */
+        .character-container.winner #Nose,
+        .character-container.winner #Horns,
+        .character-container.winner #ChristmasHat,
+        .character-container.loser #Nose,
+        .character-container.loser #Horns,
+        .character-container.loser #ChristmasHat,
+        .character-container.winner .nose,
+        .character-container.winner .horns,
+        .character-container.winner .christmashat,
+        .character-container.loser .nose,
+        .character-container.loser .horns,
+        .character-container.loser .christmashat {
+            opacity: 0 !important;
+        }
+
 
 
 

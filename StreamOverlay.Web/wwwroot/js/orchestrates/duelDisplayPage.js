@@ -117,6 +117,7 @@ class DuelDisplay {
             color: charData.color,
             nickname: charData.nickname,
             turtleColor: charData.turtleColor,
+            accessory: charData.accessory,
             message: '',
             emotes: []
         });
